@@ -252,7 +252,7 @@ install_dotfiles() {
 setup_local_shell_files() {
 	info 'local shell overrides'
 	local file path header
-	for file in .zshenv.local .localrc .zshrc.local; do
+	for file in .zshenv.local .zshrc.local; do
 		path="$HOME/$file"
 		if [[ -e "$path" ]]; then
 			success "skipped $path (already exists)"
@@ -262,11 +262,8 @@ setup_local_shell_files() {
 			.zshenv.local)
 				header="# Machine-specific env vars (API keys, PATH). Not tracked — see ~/.dotfiles/README"
 				;;
-			.localrc)
-				header="# Per-machine zsh settings (aliases, paths). Not tracked — see ~/.dotfiles/README"
-				;;
 			.zshrc.local)
-				header="# Late zsh overrides and secrets. Not tracked — see ~/.dotfiles/README"
+				header="# Per-machine zsh settings (aliases, PATH, secrets). Not tracked — see ~/.dotfiles/README"
 				;;
 		esac
 		printf '%s\n\n# export MY_API_KEY="..."\n' "$header" >"$path"

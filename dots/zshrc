@@ -14,9 +14,6 @@ for file in $ZSH/plugins/**/*(.); do source $file; done
 for file in $HOME/.tmux/zsh/**/*.plugin.zsh(.N); do source $file; done
 
 
-# use .localrc for settings specific to one system
-[[ -f ~/.localrc ]] && . ~/.localrc
-
 # http://talkings.org/post/5236392664/zsh-and-slow-git-completion
 # superfly tnt git autocomplete
 # __git_files () {
