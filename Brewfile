@@ -14,7 +14,6 @@ brew "autoconf"
 brew "automake"
 brew "bash-completion"
 brew "bat"
-#brew "batt", restart_service: :changed
 brew "biome"
 brew "boost"
 brew "freetype"
@@ -109,7 +108,6 @@ brew "wireguard-tools"
 brew "xcbeautify"
 brew "xcode-build-server"
 # brew "yarn"
-# brew "youtube-dl"
 brew "zig"
 brew "zoxide"
 brew "zsh-completions"
@@ -160,9 +158,6 @@ cask "webpquicklook", args: { appdir: "/Applications" }
 cask "moves", args: { appdir: "/Applications" }
 cask "karabiner-elements", args: { appdir: "/Applications" }
 mas "1Password for Safari", id: 1569813296
-mas "Affinity Designer 2", id: 1616831348
-mas "Affinity Photo 2", id: 1616822987
-mas "Affinity Publisher 2", id: 1606941598
 mas "Agenda", id: 1287445660
 mas "Amphetamine", id: 937984704
 mas "Blackmagic Disk Speed Test", id: 425264550
@@ -189,7 +184,6 @@ mas "Pixelmator", id: 407963104
 mas "Save to Raindrop.io", id: 1549370672
 mas "Slack", id: 803453959
 mas "Steam Link", id: 1246969117
-mas "Surfshark", id: 1437809329
 mas "Swift Playground", id: 1496833156
 mas "Tailscale", id: 1475387142
 mas "The Unarchiver", id: 425424353
