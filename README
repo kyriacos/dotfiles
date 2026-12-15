@@ -61,6 +61,7 @@ gitignore and are never committed by any repo on this machine.
 | File | When it loads | Use for |
 |------|---------------|---------|
 | `~/.zshenv.local` | Every zsh session, early (after tracked `~/.zshenv`) | Env vars needed everywhere, including non-interactive shells |
+| `~/.localrc` | Interactive shells, end of `~/.zshrc` (before `~/.zshrc.local`) | Same as `~/.zshrc.local`; kept for older machines |
 | `~/.zshrc.local` | Interactive shells, end of `~/.zshrc` | Per-machine aliases, PATH, tool config, secrets |
 
 Example — API key or token:

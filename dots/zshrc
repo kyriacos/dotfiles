@@ -196,4 +196,5 @@ export PATH="/Users/kyriacos/.antigravity/antigravity/bin:$PATH"
 export PATH="$HOME/.dotfiles/bin/code-shim:$PATH"
 
 # machine-specific overrides; last so they win
+[[ -f ~/.localrc ]] && . ~/.localrc
 test -e "${HOME}/.zshrc.local" && source "${HOME}/.zshrc.local"
