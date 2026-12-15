@@ -4,6 +4,7 @@
 -- binaries. Without the CLI, TSInstall/TSUpdate will fail with ENOENT.
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "main",
   lazy = false,
   build = ":TSUpdate",
   dependencies = {
