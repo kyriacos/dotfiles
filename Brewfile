@@ -1,13 +1,13 @@
 tap "anomalyco/tap"
 tap "arthur-ficial/tap"
 tap "darrylmorley/whatcable"
-#tap "bellicose100xp/tap"
+tap "bellicose100xp/tap"
 #tap "dart-lang/dart"
 #tap "dopplerhq/cli"
 #tap "felixkratz/formulae"
 tap "nikitabobko/tap"
-tap "sptim/formulae"
-tap "steipete/tap"
+#tap "sptim/formulae"
+#tap "steipete/tap"
 #tap "universal-ctags/universal-ctags"
 brew "aom"
 brew "autoconf"
@@ -136,7 +136,7 @@ cask "font-mononoki", args: { appdir: "/Applications" }
 cask "font-open-sans", args: { appdir: "/Applications" }
 cask "font-roboto", args: { appdir: "/Applications" }
 cask "hammerspoon", args: { appdir: "/Applications" }
-cask "jordanbaird-ice", args: { appdir: "/Applications" }
+#cask "jordanbaird-ice", args: { appdir: "/Applications" }
 cask "kap", args: { appdir: "/Applications" }
 cask "keyboard-cleaner", args: { appdir: "/Applications" }
 cask "monitorcontrol", args: { appdir: "/Applications" }
@@ -198,7 +198,7 @@ mas "Ulysses", id: 1225570693
 mas "WhatsApp", id: 310633997
 mas "Windows App", id: 1295203466
 mas "WireGuard", id: 1451685025
-mas "Xcode", id: 497799835
+#mas "Xcode", id: 497799835
 vscode "1yib.rust-bundle"
 vscode "ajshortt.tokyo-hack"
 vscode "akamud.vscode-theme-onelight"
