@@ -156,7 +156,9 @@ oldgwt() {
 
 # gwt (go-gwt): Go-based worktree helper. shell-init installs the cd wrapper.
 export GWT_AUTO_LS=1
-eval "$(${GOPATH:-$HOME/go}/bin/gwt shell-init zsh)"
+_gwt_bin="${GOPATH:-$HOME/go}/bin/gwt"
+[[ -x $_gwt_bin ]] && eval "$($_gwt_bin shell-init zsh)"
+unset _gwt_bin
 
 # adding shitty NVM
 export NVM_DIR="$HOME/.nvm"
