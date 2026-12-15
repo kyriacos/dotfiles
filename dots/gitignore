@@ -39,3 +39,4 @@ teach-*.md
 
 .worktrees/
 .cursor/plans
+.cursor/local/walkthroughs
