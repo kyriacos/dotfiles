@@ -7,7 +7,7 @@ Then run the bootstrap script:
   sh ~/.dotfiles/bootstrap
 
 Running without options does a full setup:
-  computer name → gitconfig → dotfiles → shell → Xcode tools → Homebrew → osx defaults → karabiner → tmux plugins
+  computer name → gitconfig → dotfiles → shell → Xcode tools → Homebrew → osx defaults → karabiner → tmux plugins → Vorssaint
 
 ## Bootstrap options
 
@@ -22,6 +22,8 @@ Passing one or more --*-only flags runs only those steps. No flags = full setup.
   --ghostty-only       Symlink Ghostty config only
   --tmux-only          Install tmux plugins only
   --ass-only           Install ass (AI Session Search) only
+  --vorssaint-only     Restore Vorssaint settings only (restarts the app if running)
+  --vorssaint-export   Save this Mac's Vorssaint settings to the repo, without private data
 
 Skip flags (full run only):
   --skip-brew          Skip all Homebrew steps

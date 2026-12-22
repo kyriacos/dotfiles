@@ -154,6 +154,7 @@ cask "responsively", args: { appdir: "/Applications" }
 cask "shifty", args: { appdir: "/Applications" }
 cask "suspicious-package", args: { appdir: "/Applications" }
 cask "vlc", args: { appdir: "/Applications" }
+cask "vorssaint", args: { appdir: "/Applications" }
 cask "webpquicklook", args: { appdir: "/Applications" }
 cask "moves", args: { appdir: "/Applications" }
 cask "karabiner-elements", args: { appdir: "/Applications" }

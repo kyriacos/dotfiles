@@ -18,6 +18,8 @@ ONLY_NVIM=false
 ONLY_GHOSTTY=false
 ONLY_TMUX=false
 ONLY_ASS=false
+ONLY_VORSSAINT=false
+EXPORT_VORSSAINT=false
 
 # Skip flags (full run only — skips that step)
 SKIP_BREW=false
@@ -62,7 +64,7 @@ usage() {
 Usage: $(basename "$0") [options]
 
 Without any --*-only flag, runs the full setup in order:
-  computer name → gitconfig → dotfiles → shell → Xcode tools → Homebrew → osx defaults → karabiner → tmux plugins
+  computer name → gitconfig → dotfiles → shell → Xcode tools → Homebrew → osx defaults → karabiner → tmux plugins → Vorssaint
 
 Passing one or more --*-only flags runs only those steps (in the order listed):
   --name-only              Set the computer name only
@@ -74,6 +76,8 @@ Passing one or more --*-only flags runs only those steps (in the order listed):
   --nvim-only              Symlink Neovim config only
   --ghostty-only           Symlink Ghostty config only
   --tmux-only              Set up tmux plugins (install)
+  --vorssaint-only         Restore Vorssaint settings only (restarts the app if running)
+  --vorssaint-export       Save this Mac's Vorssaint settings to the repo, without private data
 
 Skip flags (full run only):
   --skip-brew              Skip all Homebrew steps
@@ -122,6 +126,8 @@ while [[ $# -gt 0 ]]; do
 		--ghostty-only)    ONLY_GHOSTTY=true; shift ;;
 		--tmux-only)       ONLY_TMUX=true; shift ;;
 		--ass-only)        ONLY_ASS=true; shift ;;
+		--vorssaint-only)  ONLY_VORSSAINT=true; shift ;;
+		--vorssaint-export) EXPORT_VORSSAINT=true; shift ;;
 		--skip-brew)       SKIP_BREW=true; shift ;;
 		--skip-osx)        SKIP_OSX=true; shift ;;
 		--skip-tmux)       SKIP_TMUX=true; shift ;;
@@ -147,6 +153,8 @@ $ONLY_NVIM      && ONLY_MODE=true
 $ONLY_GHOSTTY   && ONLY_MODE=true
 $ONLY_TMUX      && ONLY_MODE=true
 $ONLY_ASS       && ONLY_MODE=true
+$ONLY_VORSSAINT && ONLY_MODE=true
+$EXPORT_VORSSAINT && ONLY_MODE=true
 
 # --- Functions ---
 
@@ -236,6 +244,22 @@ install_ghostty() {
 	info "linking Ghostty config"
 	mkdir -p "$HOME/.config"
 	link_file "$HOME/.dotfiles/ghostty" "$HOME/.config/ghostty"
+}
+
+install_vorssaint() {
+	if [[ "$(uname)" != "Darwin" ]]; then
+		info "skipping Vorssaint settings (not macOS)"
+		return 0
+	fi
+	info "restoring Vorssaint settings"
+	"$HOME/.dotfiles/bin/setup-vorssaint" install && success "Vorssaint settings restored" ||
+		fail "Vorssaint restore failed"
+}
+
+export_vorssaint() {
+	info "exporting Vorssaint settings"
+	"$HOME/.dotfiles/bin/setup-vorssaint" export && success "Vorssaint settings exported" ||
+		fail "Vorssaint export failed"
 }
 
 install_dotfiles() {
@@ -662,6 +686,8 @@ if $ONLY_MODE; then
 	$ONLY_GHOSTTY   && install_ghostty
 	$ONLY_TMUX      && install_tmux_plugins
 	$ONLY_ASS       && install_ass
+	$EXPORT_VORSSAINT && export_vorssaint
+	$ONLY_VORSSAINT && install_vorssaint
 	success "Done"
 	exit 0
 fi
@@ -691,5 +717,6 @@ install_nvim
 install_ghostty
 $SKIP_TMUX || install_tmux_plugins
 install_ass
+install_vorssaint
 
 success "Finished set up"

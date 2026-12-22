@@ -362,13 +362,6 @@ if [ -f "$MACOS_PREFS/com.apple.ServicesMenu.Services.plist" ]; then
 	echo "  ✓ Services shortcuts"
 fi
 
-# Settings only: this repo is public, so shelf items, scratchpad, clipboard
-# history and file paths are deliberately left out. Quit Vorssaint first.
-if [ -f "$MACOS_PREFS/com.vorssaint.utils.plist" ]; then
-	defaults import com.vorssaint.utils "$MACOS_PREFS/com.vorssaint.utils.plist"
-	echo "  ✓ Vorssaint settings"
-fi
-
 ###############################################################################
 # Kill affected applications
 # ###############################################################################

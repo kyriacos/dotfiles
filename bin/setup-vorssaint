@@ -1,0 +1,75 @@
+#!/bin/bash
+#
+# Restore or export Vorssaint settings.
+#   setup-vorssaint install   tracked plist -> this Mac
+#   setup-vorssaint export    this Mac -> tracked plist (private data removed)
+set -euo pipefail
+
+DOMAIN="com.vorssaint.utils"
+PLIST="$HOME/.dotfiles/dots/macos/$DOMAIN.plist"
+
+install_settings() {
+	[[ -f "$PLIST" ]] || { echo "missing $PLIST" >&2; exit 1; }
+	# A running app can write its old settings back over the import.
+	local was_running=false
+	if pgrep -xq Vorssaint; then
+		was_running=true
+		osascript -e "tell application id \"$DOMAIN\" to quit"
+		for _ in {1..20}; do
+			pgrep -xq Vorssaint || break
+			sleep 0.5
+		done
+		pgrep -xq Vorssaint && { echo "Vorssaint did not quit; nothing imported" >&2; exit 1; }
+	fi
+	defaults import "$DOMAIN" "$PLIST"
+	if $was_running; then open -b "$DOMAIN"; fi
+}
+
+# The repo is public. Machine state is dropped by name, binary data always, and
+# any text or list setting not already tracked is skipped and reported.
+export_settings() {
+	python3 - "$DOMAIN" "$PLIST" <<'PY'
+import os, plistlib, re, subprocess, sys
+
+domain, path = sys.argv[1:]
+STATE = re.compile(
+    r"^(NS|appUpdatesLast|appUpdatesNotified|appVolumes$"
+    r"|commandBar(FileScopes|QueryHabitKey|Usage)$|scratchpadDocument$|shelfItems$"
+    r"|micMute(Active|MutedDevices|SavedVolumes)$|soundOutputSwitcherDeviceUIDs$"
+    r"|bluetoothSleepRestorePending$|brightnessDDC|brightnessUpdatePrompt"
+    r"|lastUpdateIntro|supportUpdateIntro|updateHighlights|whatsNew|onboardingStep$"
+    r"|superKeyMappingApplied$|vorssDisabledSleep$|settingsWindow|screenshotLast"
+    r"|screenshotLoupeLast|whatsAppDownloadsAccessConfirmed$)")
+PRIVATE = re.compile(r"/Users/|~/|@|" + re.escape(os.environ["USER"]), re.I)
+
+live = plistlib.loads(subprocess.check_output(["defaults", "export", domain, "-"]))
+if not live:
+    sys.exit("no Vorssaint settings found; tracked file left alone")
+tracked = {}
+if os.path.exists(path):
+    with open(path, "rb") as f:
+        tracked = plistlib.load(f)
+
+out = {}
+for key, value in live.items():
+    if STATE.search(key) or isinstance(value, bytes):
+        continue
+    if not isinstance(value, (bool, int, float)):
+        if key not in tracked:
+            print(f"skipped new setting, add by hand if safe: {key}")
+            continue
+        if PRIVATE.search(repr(value)):
+            sys.exit(f"{key} looks private; tracked file left alone")
+    out[key] = value
+
+with open(path, "wb") as f:
+    plistlib.dump(out, f, sort_keys=True)
+print(f"exported {len(out)} settings; review with git diff before committing")
+PY
+}
+
+case "${1-}" in
+	install) install_settings ;;
+	export)  export_settings ;;
+	*) echo "Usage: $(basename "$0") install|export" >&2; exit 1 ;;
+esac
