@@ -366,6 +366,9 @@ fi
 # Menu bar
 ###############################################################################
 
+# Leave Ctrl+Cmd window dragging to Vorssaint (it also resizes with Shift)
+defaults write -g NSWindowShouldDragOnGesture -bool false
+
 # Don't jump to another Space when switching apps (dinky handles workspaces)
 defaults write com.apple.dock workspaces-auto-swoosh -bool false
 

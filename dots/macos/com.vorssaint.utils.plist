@@ -350,7 +350,7 @@
 	<key>windowGestureEnabled</key>
 	<true/>
 	<key>windowGestureModifiers</key>
-	<string>control+shift</string>
+	<string>control+command</string>
 	<key>windowLayoutScreenGap</key>
 	<integer>8</integer>
 	<key>windowLayoutShortcutsEnabled</key>
