@@ -3,6 +3,19 @@
 Apps installed or removed, and dotfile changes worth knowing about. Newest first.
 Add an entry whenever the Brewfile, bootstrap or tracked settings change.
 
+## 2026-12-22 (later)
+
+### Removed
+| Removed | Was installed by | Notes |
+|---|---|---|
+| Shifty | cask | Night Shift menu bar toggle; no longer wanted |
+| Raycast | manual install | Launcher; Alfred stays |
+| LG OnScreen Control and OSCMultiMonitor | LG installer | Removed with the steps of LG's own uninstaller (`/usr/local/lmm`, `/Library/OnScreenControl`, login items). LG Screen Manager (`mas`) stays |
+| warpd | manual install, `/usr/local/bin` with a system LaunchAgent | Keyboard mouse control. Unused: no config, nothing in the dotfiles. Reinstall with `brew install warpd` if missed |
+| 1Piece | manual install | |
+
+Also deleted the login items left behind by Lungo, Moves and SoundSource.
+
 ## 2026-12-22
 
 Vorssaint now covers jobs that several single-purpose apps used to do.

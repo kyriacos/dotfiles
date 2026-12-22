@@ -3722,15 +3722,6 @@
           "full_name": "quicklookase"
         }
       },
-      "shifty": {
-        "version": "1.2",
-        "options": {
-          "args": {
-            "appdir": "/Applications"
-          },
-          "full_name": "shifty"
-        }
-      },
       "skype": {
         "version": "8.130.0.205",
         "options": {
