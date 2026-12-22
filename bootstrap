@@ -1,6 +1,11 @@
 #!/bin/bash
 #
 # bootstrap installs things.
+
+# `sh bootstrap` runs bash in POSIX mode, which cannot parse this script
+case ":${SHELLOPTS-}:" in *:posix:*) exec /bin/bash "$0" "$@" ;; esac
+[ -n "${BASH_VERSION-}" ] || exec bash "$0" "$@"
+
 DOTFILES_ROOT=$HOME/.dotfiles/dots
 
 set -e
@@ -16,6 +21,7 @@ ONLY_OSX=false
 ONLY_KARABINER=false
 ONLY_NVIM=false
 ONLY_GHOSTTY=false
+ONLY_DINKY=false
 ONLY_TMUX=false
 ONLY_ASS=false
 ONLY_VORSSAINT=false
@@ -66,7 +72,7 @@ usage() {
 Usage: $(basename "$0") [options]
 
 Without any --*-only flag, runs the full setup in order:
-  computer name → gitconfig → dotfiles → shell → Xcode tools → Homebrew → osx defaults → karabiner → tmux plugins → Vorssaint
+  computer name → gitconfig → dotfiles → shell → Xcode tools → Homebrew → osx defaults → karabiner → dinky → tmux plugins → Vorssaint
 
 Passing one or more --*-only flags runs only those steps (in the order listed):
   --name-only              Set the computer name only
@@ -77,6 +83,7 @@ Passing one or more --*-only flags runs only those steps (in the order listed):
   --karabiner-only         Symlink Karabiner config only
   --nvim-only              Symlink Neovim config only
   --ghostty-only           Symlink Ghostty config only
+  --dinky-only             Install dinky (tiling window manager), symlink its config and start it
   --tmux-only              Set up tmux plugins (install)
   --vorssaint-only         Restore Vorssaint settings only (restarts the app if running)
   --vorssaint-export       Save this Mac's Vorssaint settings to the repo, without private data
@@ -126,6 +133,7 @@ while [[ $# -gt 0 ]]; do
 		--karabiner-only|--install-karabiner) ONLY_KARABINER=true; shift ;;
 		--nvim-only)       ONLY_NVIM=true; shift ;;
 		--ghostty-only)    ONLY_GHOSTTY=true; shift ;;
+		--dinky-only)      ONLY_DINKY=true; shift ;;
 		--tmux-only)       ONLY_TMUX=true; shift ;;
 		--ass-only)        ONLY_ASS=true; shift ;;
 		--vorssaint-only)  ONLY_VORSSAINT=true; shift ;;
@@ -153,6 +161,7 @@ $ONLY_OSX       && ONLY_MODE=true
 $ONLY_KARABINER && ONLY_MODE=true
 $ONLY_NVIM      && ONLY_MODE=true
 $ONLY_GHOSTTY   && ONLY_MODE=true
+$ONLY_DINKY     && ONLY_MODE=true
 $ONLY_TMUX      && ONLY_MODE=true
 $ONLY_ASS       && ONLY_MODE=true
 $ONLY_VORSSAINT && ONLY_MODE=true
@@ -246,6 +255,30 @@ install_ghostty() {
 	info "linking Ghostty config"
 	mkdir -p "$HOME/.config"
 	link_file "$HOME/.dotfiles/ghostty" "$HOME/.config/ghostty"
+}
+
+install_dinky() {
+	if [[ "$(uname)" != "Darwin" ]]; then
+		info "skipping dinky (not macOS)"
+		return 0
+	fi
+	if [[ ! -d /Applications/dinky.app ]]; then
+		command -v brew >/dev/null 2>&1 || fail "dinky needs Homebrew: run bootstrap --brew-only first, or see https://brew.sh"
+		info "installing dinky"
+		brew install --cask mikker/tap/dinky || fail "dinky install failed"
+	fi
+
+	# Link before the first start, so dinky never writes a default config.
+	info "linking dinky config"
+	mkdir -p "$HOME/.config"
+	link_file "$HOME/.dotfiles/dinky" "$HOME/.config/dinky"
+
+	if pgrep -xq dinky; then
+		dinky reload-config && success "dinky config reloaded" || fail "dinky rejected the config"
+	else
+		open -a dinky && success "dinky started"
+		info "first run: allow dinky under System Settings → Privacy & Security → Accessibility, then run: dinky doctor"
+	fi
 }
 
 install_vorssaint() {
@@ -475,6 +508,7 @@ check_symlinks() {
 	local dst_k="$HOME/.config/karabiner" exp_k="$HOME/.dotfiles/karabiner"
 	local dst_n="$HOME/.config/nvim"      exp_n="$HOME/.dotfiles/nvim"
 	local dst_g="$HOME/.config/ghostty"   exp_g="$HOME/.dotfiles/ghostty"
+	local dst_d="$HOME/.config/dinky"     exp_d="$HOME/.dotfiles/dinky"
 
 	if [[ -L "$dst_k" && "$(readlink "$dst_k")" == "$exp_k" ]]; then
 		success "karabiner symlink OK"
@@ -496,6 +530,13 @@ check_symlinks() {
 		else
 			printf "  \033[33m[MISS]\033[0m  ~/.config/ghostty\n"
 			_need "ghostty — symlink missing or wrong" "install_ghostty" "  [MISS]  ~/.config/ghostty"
+		fi
+
+		if [[ -L "$dst_d" && "$(readlink "$dst_d")" == "$exp_d" ]]; then
+			success "dinky symlink OK"
+		else
+			printf "  \033[33m[MISS]\033[0m  ~/.config/dinky\n"
+			_need "dinky — symlink missing or wrong" "install_dinky" "  [MISS]  ~/.config/dinky"
 		fi
 	fi
 }
@@ -693,6 +734,7 @@ if $ONLY_MODE; then
 	$ONLY_KARABINER && install_karabiner
 	$ONLY_NVIM      && install_nvim
 	$ONLY_GHOSTTY   && install_ghostty
+	$ONLY_DINKY     && install_dinky
 	$ONLY_TMUX      && install_tmux_plugins
 	$ONLY_ASS       && install_ass
 	$EXPORT_VORSSAINT && export_vorssaint
@@ -724,6 +766,7 @@ fi
 install_karabiner
 install_nvim
 install_ghostty
+install_dinky
 $SKIP_TMUX || install_tmux_plugins
 install_ass
 install_vorssaint

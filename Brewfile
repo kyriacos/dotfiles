@@ -5,7 +5,7 @@ tap "bellicose100xp/tap"
 #tap "dart-lang/dart"
 #tap "dopplerhq/cli"
 #tap "felixkratz/formulae"
-tap "nikitabobko/tap"
+tap "mikker/tap"
 #tap "sptim/formulae"
 #tap "steipete/tap"
 #tap "universal-ctags/universal-ctags"
@@ -119,7 +119,7 @@ brew "bellicose100xp/tap/jiq"
 # brew "dopplerhq/cli/doppler", link: false
 #brew "felixkratz/formulae/borders"
 #brew "felixkratz/formulae/sketchybar"
-cask "nikitabobko/tap/aerospace", args: { appdir: "/Applications" }
+cask "mikker/tap/dinky", args: { appdir: "/Applications" }
 cask "darrylmorley/whatcable/whatcable", args: { appdir: "/Applications" }
 cask "alacritty", args: { appdir: "/Applications" }
 cask "appcleaner", args: { appdir: "/Applications" }

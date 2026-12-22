@@ -7,7 +7,7 @@ Then run the bootstrap script:
   sh ~/.dotfiles/bootstrap
 
 Running without options does a full setup:
-  computer name → gitconfig → dotfiles → shell → Xcode tools → Homebrew → osx defaults → karabiner → tmux plugins → Vorssaint
+  computer name → gitconfig → dotfiles → shell → Xcode tools → Homebrew → osx defaults → karabiner → dinky → tmux plugins → Vorssaint
 
 ## Bootstrap options
 
@@ -20,6 +20,7 @@ Passing one or more --*-only flags runs only those steps. No flags = full setup.
   --osx-only           Run osx_set_defaults.sh only
   --karabiner-only     Symlink Karabiner config only
   --ghostty-only       Symlink Ghostty config only
+  --dinky-only         Install dinky, symlink its config and start it
   --tmux-only          Install tmux plugins only
   --ass-only           Install ass (AI Session Search) only
   --vorssaint-only     Restore Vorssaint settings only (restarts the app if running)
@@ -79,6 +80,33 @@ empty stubs are created for either that do not already exist.
 this repo (`dots/gitconfig.local`) for shared git settings (aliases, defaults),
 not for secrets. Personal identity (`user.name`, `user.email`, signing keys)
 is written only to `~/.gitconfig` by bootstrap and is not tracked.
+
+## Window manager (dinky)
+
+dinky tiles windows on native macOS Spaces: https://dinky.rodeo (needs Homebrew and macOS 15+).
+To install it with this config and nothing else from this repo:
+
+  git clone https://github.com/kyriacos/dotfiles.git ~/.dotfiles
+  sh ~/.dotfiles/bootstrap --dinky-only
+
+Then:
+  1. Allow dinky in System Settings → Privacy & Security → Accessibility.
+  2. On macOS 26 or older, add desktops in Mission Control (Control-Up) until there are 6.
+  3. Run `dinky doctor` to check the setup.
+
+An existing ~/.config/dinky is moved to ~/.config/dinky.backup.
+
+| Keys | Action |
+|------|--------|
+| Option + 1 to 6 | Go to a workspace (add Shift to move the window there) |
+| Control + Left / Right | Previous / next workspace |
+| Option + H J K L | Focus left / down / up / right (add Shift to move the window) |
+| Option + F | Fullscreen (add Shift to float or tile) |
+| Option + , or / | Accordion or tiles |
+| Option + - or = | Shrink or grow |
+
+Only the apps listed under `[[rules]]` in `dinky/dinky.toml` tile; every other window floats.
+Change the apps there and in `dinky/sort-windows.sh`, which sorts windows already open at startup.
 
 ## tmux setup
 

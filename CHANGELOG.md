@@ -3,6 +3,13 @@
 Apps installed or removed, and dotfile changes worth knowing about. Newest first.
 Add an entry whenever the Brewfile, bootstrap or tracked settings change.
 
+## 2026-12-22 (dinky)
+
+- **dinky** (`cask "mikker/tap/dinky"`) replaces **AeroSpace** as the window manager.
+  Its config is in `dinky/`, linked to `~/.config/dinky`.
+- `bootstrap --dinky-only` installs it, links the config and starts it.
+- Fixed `sh ~/.dotfiles/bootstrap`, which failed with a syntax error.
+
 ## 2026-12-22 (bootstrap)
 
 - `export DOTFILES_SKIP_MAS=1` in `~/.zshenv.local` makes `bootstrap` skip App Store
