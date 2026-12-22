@@ -26,6 +26,8 @@ Add an entry whenever the Brewfile, bootstrap or tracked settings change.
 | LG OnScreen Control and OSCMultiMonitor | LG installer | Removed with the steps of LG's own uninstaller (`/usr/local/lmm`, `/Library/OnScreenControl`, login items). LG Screen Manager (`mas`) stays |
 | warpd | manual install, `/usr/local/bin` with a system LaunchAgent | Keyboard mouse control. Unused: no config, nothing in the dotfiles. Reinstall with `brew install warpd` if missed |
 | 1Piece | manual install | |
+| Droppy | manual install | Notch shelf, media and per-app volume; Vorssaint notch, shelf and mixer cover it |
+| BentoBox | manual install | Zone-based window manager; Vorssaint window layout and AeroSpace cover it |
 
 Also deleted the login items left behind by Lungo, Moves and SoundSource.
 
