@@ -27,7 +27,7 @@ Add an entry whenever the Brewfile, bootstrap or tracked settings change.
 | warpd | manual install, `/usr/local/bin` with a system LaunchAgent | Keyboard mouse control. Unused: no config, nothing in the dotfiles. Reinstall with `brew install warpd` if missed |
 | 1Piece | manual install | |
 | Droppy | manual install | Notch shelf, media and per-app volume; Vorssaint notch, shelf and mixer cover it |
-| BentoBox | manual install | Zone-based window manager; Vorssaint window layout and AeroSpace cover it |
+| BentoBox | manual install | Zone-based window manager; Vorssaint window layout and dinky cover it |
 
 Also deleted the login items left behind by Lungo, Moves and SoundSource.
 
