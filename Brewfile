@@ -172,7 +172,6 @@ mas "Keynote", id: 361285480
 mas "Kindle Classic", id: 405399194
 mas "LG Screen Manager", id: 1142051783
 mas "LottieFilesApp", id: 1531085233
-mas "Lungo", id: 1263070803
 mas "Magnet", id: 441258766
 mas "Messenger", id: 1480068668
 mas "NextDNS", id: 1464122853
