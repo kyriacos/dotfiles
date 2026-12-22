@@ -135,11 +135,9 @@ cask "font-open-sans", args: { appdir: "/Applications" }
 cask "font-roboto", args: { appdir: "/Applications" }
 cask "hammerspoon", args: { appdir: "/Applications" }
 #cask "jordanbaird-ice", args: { appdir: "/Applications" }
-cask "kap", args: { appdir: "/Applications" }
 cask "keyboard-cleaner", args: { appdir: "/Applications" }
 cask "monitorcontrol", args: { appdir: "/Applications" }
 cask "moonlight", args: { appdir: "/Applications" }
-cask "mos", args: { appdir: "/Applications" }
 cask "pop-app", args: { appdir: "/Applications" }
 # cask "qlimagesize", args: { appdir: "/Applications" }
 cask "qlmarkdown", args: { appdir: "/Applications" }
@@ -156,11 +154,9 @@ cask "suspicious-package", args: { appdir: "/Applications" }
 cask "vlc", args: { appdir: "/Applications" }
 cask "vorssaint", args: { appdir: "/Applications" }
 cask "webpquicklook", args: { appdir: "/Applications" }
-cask "moves", args: { appdir: "/Applications" }
 cask "karabiner-elements", args: { appdir: "/Applications" }
 mas "1Password for Safari", id: 1569813296
 mas "Agenda", id: 1287445660
-mas "Amphetamine", id: 937984704
 mas "Blackmagic Disk Speed Test", id: 425264550
 mas "CrystalFetch", id: 6454431289
 mas "Day One", id: 1055511498
@@ -172,7 +168,6 @@ mas "Keynote", id: 361285480
 mas "Kindle Classic", id: 405399194
 mas "LG Screen Manager", id: 1142051783
 mas "LottieFilesApp", id: 1531085233
-mas "Magnet", id: 441258766
 mas "Messenger", id: 1480068668
 mas "NextDNS", id: 1464122853
 mas "Numbers", id: 361304891

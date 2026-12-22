@@ -3632,15 +3632,6 @@
           "full_name": "jdownloader"
         }
       },
-      "kap": {
-        "version": "3.6.0",
-        "options": {
-          "args": {
-            "appdir": "/Applications"
-          },
-          "full_name": "kap"
-        }
-      },
       "keyboard-cleaner": {
         "version": "1.2",
         "options": {
@@ -3830,15 +3821,6 @@
           }
         }
       },
-      "mos": {
-        "version": "3.4.1",
-        "options": {
-          "args": {
-            "appdir": "/Applications"
-          },
-          "full_name": "mos"
-        }
-      },
       "discord": {
         "version": "0.0.323",
         "options": {
@@ -3920,10 +3902,6 @@
       "Affinity Designer": {
         "id": "824171161",
         "version": "1.10.4"
-      },
-      "Amphetamine": {
-        "id": "937984704",
-        "version": "5.3"
       },
       "Day One": {
         "id": "1055511498",
@@ -4033,10 +4011,6 @@
       "GarageBand": {
         "id": "682658836",
         "version": "10.4.8"
-      },
-      "Magnet": {
-        "id": "441258766",
-        "version": "2.13.0"
       },
       "Playgrounds": {
         "id": "1496833156",

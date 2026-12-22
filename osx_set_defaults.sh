@@ -363,6 +363,14 @@ if [ -f "$MACOS_PREFS/com.apple.ServicesMenu.Services.plist" ]; then
 fi
 
 ###############################################################################
+# Menu bar
+###############################################################################
+
+# Always show the Sound (volume) icon in the menu bar
+defaults write com.apple.controlcenter "NSStatusItem VisibleCC Sound" -bool true
+killall ControlCenter >/dev/null 2>&1
+
+###############################################################################
 # Kill affected applications
 # ###############################################################################
 echo ""

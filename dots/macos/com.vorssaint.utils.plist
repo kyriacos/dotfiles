@@ -130,7 +130,7 @@
 	<key>featureAvailable.shelf</key>
 	<true/>
 	<key>featureAvailable.smoothScroll</key>
-	<false/>
+	<true/>
 	<key>featureAvailable.soundOutputSwitcher</key>
 	<true/>
 	<key>featureAvailable.superKey</key>
@@ -305,6 +305,8 @@
 	<false/>
 	<key>showCountdownInMenuBar</key>
 	<true/>
+	<key>smoothScrollEnabled</key>
+	<true/>
 	<key>soundOutputSwitcherEnabled</key>
 	<false/>
 	<key>superKeyEnabled</key>
@@ -348,11 +350,11 @@
 	<key>windowGestureEnabled</key>
 	<true/>
 	<key>windowGestureModifiers</key>
-	<string>control+command</string>
+	<string>control+shift</string>
 	<key>windowLayoutScreenGap</key>
 	<integer>8</integer>
 	<key>windowLayoutShortcutsEnabled</key>
-	<false/>
+	<true/>
 	<key>windowLayoutWindowGap</key>
 	<integer>8</integer>
 </dict>
