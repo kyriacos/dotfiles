@@ -28,7 +28,9 @@ SKIP_TMUX=false
 SKIP_GITCONFIG=false
 
 # Brew modifiers (apply when running brew, full or --brew-only)
+# DOTFILES_SKIP_MAS=1 in ~/.zshenv.local always skips App Store apps on that Mac
 SKIP_MAS=false
+[[ "${DOTFILES_SKIP_MAS-}" == 1 ]] && SKIP_MAS=true
 SKIP_CASKS=false
 FORMULAS_ONLY=false
 
@@ -87,7 +89,7 @@ Skip flags (full run only):
 
 Brew modifiers (apply to full run or --brew-only):
   --name <name>            Set computer name non-interactively
-  --skip-mas               Skip Mac App Store apps
+  --skip-mas               Skip Mac App Store apps (always on if DOTFILES_SKIP_MAS=1)
   --skip-casks             Skip cask installations
   --formulas-only          Brew formulas only; skip mas, casks, and vscode extensions
 
@@ -332,6 +334,18 @@ append_bundle_skip() {
 	export "$var"
 }
 
+apply_bundle_skips() {
+	local brewfile="$1"
+	if $FORMULAS_ONLY || $SKIP_MAS; then
+		append_bundle_skip HOMEBREW_BUNDLE_MAS_SKIP \
+			"$(brewfile_skip_values mas "$brewfile" | paste -sd' ' -)"
+	fi
+	if $FORMULAS_ONLY || $SKIP_CASKS; then
+		append_bundle_skip HOMEBREW_BUNDLE_CASK_SKIP \
+			"$(brewfile_skip_values cask "$brewfile" | paste -sd' ' -)"
+	fi
+}
+
 install_homebrew() {
 	info "installing essentials"
 	if [[ $(/usr/bin/gcc 2>&1) =~ "no developer tools were found" ]] || [[ ! -x /usr/bin/gcc ]]; then
@@ -347,14 +361,7 @@ install_homebrew() {
 	local brewfile="$HOME/.dotfiles/Brewfile"
 	local bundle_file="$brewfile"
 
-	if $FORMULAS_ONLY || $SKIP_MAS; then
-		append_bundle_skip HOMEBREW_BUNDLE_MAS_SKIP \
-			"$(brewfile_skip_values mas "$brewfile" | paste -sd' ' -)"
-	fi
-	if $FORMULAS_ONLY || $SKIP_CASKS; then
-		append_bundle_skip HOMEBREW_BUNDLE_CASK_SKIP \
-			"$(brewfile_skip_values cask "$brewfile" | paste -sd' ' -)"
-	fi
+	apply_bundle_skips "$brewfile"
 	# No HOMEBREW_BUNDLE_VSCODE_SKIP. Drop those lines instead.
 	if $FORMULAS_ONLY; then
 		bundle_file=$(mktemp)
@@ -508,9 +515,11 @@ _brew_upgrade()         { brew upgrade; }
 
 check_brew() {
 	printf "\n\033[1mHomebrew\033[0m\n"
+	$SKIP_MAS && info "skipping Mac App Store apps"
+	apply_bundle_skips "$HOME/.dotfiles/Brewfile"
 	info "checking Brewfile (may take a moment)..."
 	local bundle_out details_miss="" line
-	if bundle_out=$(brew bundle check --no-lock --file="$HOME/.dotfiles/Brewfile" 2>&1); then
+	if bundle_out=$(brew bundle check --verbose --file="$HOME/.dotfiles/Brewfile" 2>&1); then
 		success "all Brewfile packages installed"
 	else
 		while IFS= read -r line; do

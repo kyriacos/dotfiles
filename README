@@ -33,7 +33,8 @@ Skip flags (full run only):
 
 Brew modifiers (apply to full run or --brew-only):
   --name <name>        Set computer name non-interactively (prompts if omitted)
-  --skip-mas           Skip Mac App Store apps
+  --skip-mas           Skip Mac App Store apps (to always skip them on one Mac, put
+                       export DOTFILES_SKIP_MAS=1 in ~/.zshenv.local)
   --skip-casks         Skip cask installations
   --formulas-only      Brew formulas only; skip mas, casks, and vscode extensions
 

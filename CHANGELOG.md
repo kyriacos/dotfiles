@@ -3,6 +3,12 @@
 Apps installed or removed, and dotfile changes worth knowing about. Newest first.
 Add an entry whenever the Brewfile, bootstrap or tracked settings change.
 
+## 2026-12-22 (bootstrap)
+
+- `export DOTFILES_SKIP_MAS=1` in `~/.zshenv.local` makes `bootstrap` skip App Store
+  apps on that Mac, including `bootstrap --update`.
+- Fixed the Homebrew check in `bootstrap --update`: it used a flag Homebrew removed.
+
 ## 2026-12-22 (later)
 
 ### Removed
