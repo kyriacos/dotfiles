@@ -3,6 +3,12 @@
 Apps installed or removed, and dotfile changes worth knowing about. Newest first.
 Add an entry whenever the Brewfile, bootstrap or tracked settings change.
 
+## 2026-12-22 (bootstrap keeps going)
+
+- `bootstrap` no longer stops when App Store installs or upgrades fail (mas needs a
+  password and has no terminal to ask in). It lists those apps, says to run `mas upgrade`,
+  and runs the remaining steps. Any other `brew bundle` failure still stops it.
+
 ## 2026-12-22 (cleanup)
 
 - Vorssaint window drag keys are now Ctrl+Cmd: Ctrl+Cmd+drag moves a window,

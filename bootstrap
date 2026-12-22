@@ -409,8 +409,30 @@ install_homebrew() {
 	$SKIP_CASKS    && ! $FORMULAS_ONLY && info "skipping casks"
 
 	brew update
-	brew bundle --verbose --file="$bundle_file"
+	run_brew_bundle "$bundle_file"
 	brew upgrade
+}
+
+# App Store installs and upgrades fail when mas needs a password and there is
+# no terminal to ask in. Warn about those and carry on; any other failure stops.
+run_brew_bundle() {
+	local file="$1" log failed name non_mas=()
+	log=$(mktemp)
+	if brew bundle --verbose --file="$file" 2>&1 | tee "$log"; [[ ${PIPESTATUS[0]} -eq 0 ]]; then
+		rm -f "$log"
+		return 0
+	fi
+
+	failed=$(sed -n 's/^Installing \(.*\) has failed!$/\1/p' "$log")
+	rm -f "$log"
+	[[ -n "$failed" ]] || fail "brew bundle failed"
+	while IFS= read -r name; do
+		grep -qF "mas \"$name\"," "$HOME/.dotfiles/Brewfile" || non_mas+=("$name")
+	done <<<"$failed"
+	((${#non_mas[@]} == 0)) || fail "brew bundle failed: ${non_mas[*]}"
+
+	user "App Store apps not installed or upgraded (run \`mas upgrade\` in a terminal):"
+	while IFS= read -r name; do user "  $name"; done <<<"$failed"
 }
 
 set_computer_name() {
