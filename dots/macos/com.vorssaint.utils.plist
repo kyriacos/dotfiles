@@ -354,7 +354,7 @@
 	<key>windowLayoutScreenGap</key>
 	<integer>8</integer>
 	<key>windowLayoutShortcutsEnabled</key>
-	<true/>
+	<false/>
 	<key>windowLayoutWindowGap</key>
 	<integer>8</integer>
 </dict>

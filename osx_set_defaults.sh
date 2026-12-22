@@ -366,6 +366,9 @@ fi
 # Menu bar
 ###############################################################################
 
+# Don't jump to another Space when switching apps (dinky handles workspaces)
+defaults write com.apple.dock workspaces-auto-swoosh -bool false
+
 # Always show the Sound (volume) icon in the menu bar
 defaults write com.apple.controlcenter "NSStatusItem VisibleCC Sound" -bool true
 killall ControlCenter >/dev/null 2>&1

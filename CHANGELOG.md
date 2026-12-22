@@ -3,6 +3,14 @@
 Apps installed or removed, and dotfile changes worth knowing about. Newest first.
 Add an entry whenever the Brewfile, bootstrap or tracked settings change.
 
+## 2026-12-22 (cleanup)
+
+- Uninstalled AeroSpace from this Mac and moved `~/.aerospace.toml` to the Trash; dinky replaces it.
+- Vorssaint window layout shortcuts and edge snapping are off, so they don't clash with dinky.
+  Vorssaint's grab-and-move (Control+Shift drag) stays on, so Moves is not needed.
+- "When switching to an application, switch to a Space with open windows" is off
+  (`osx_set_defaults.sh`), as dinky asks, so Cmd-Tab uses dinky's fast switch.
+
 ## 2026-12-22 (dinky)
 
 - **dinky** (`cask "mikker/tap/dinky"`) replaces **AeroSpace** as the window manager.
